@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>綠潮電商平台</title>
+<style>
+  .floating-bubble {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    background-color: #20b2aa; /* 青綠色 */
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(32,178,170,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9999;
+    transition: background-color 0.3s ease;
+  }
+  .floating-bubble:hover {
+    background-color: #148f82;
+  }
+  .floating-bubble svg {
+    width: 48px;
+    height: 48px;
+    fill: white;
+  }
+:root{
+  --primary-color:#20b2aa; /* 青綠色 */
+  --accent:#148f82;
+  --bg:#f7fbfb;
+  --card:#ffffff;
+  --muted:#6b6b6b;
+  --max-width:1200px;
+  --radius:12px;
+  --gap:1rem;
+  --shadow:0 6px 18px rgba(32,178,170,0.12);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+  background:var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* SITE CONTAINER */
+.wrapper{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:1rem;
+}
+
+/* HEADER / NAV */
+header[role="banner"]{
+  background:linear-gradient(180deg,var(--primary-color),var(--accent));
+  color:#fff;
+  padding:1.25rem 1rem;
+  border-radius:calc(var(--radius) + 4px);
+  position:relative;
+  overflow:visible;
+  box-shadow:var(--shadow);
+}
+
+/* floating rounded rectangle for subtle depth */
+.header-float{
+  position:absolute;
+  right:1rem;
+  top: -18px;
+  width:160px;
+  height:72px;
+  background:rgba(255,255,255,0.12);
+  border-radius:14px;
+  backdrop-filter: blur(4px);
+  box-shadow:0 8px 24px rgba(16,128,120,0.12);
+  display:none;
+}
+
+/* show float on wider screens */
+@media(min-width:700px){
+  .header-float{display:block}
+}
+
+.brand{
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+.brand .title{
+  display:flex;
+  gap:0.75rem;
+  align-items:center;
+}
+.logo{
+  width:52px;
+  height:52px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:1.15rem;
+  box-shadow:inset 0 -3px 8px rgba(0,0,0,0.06);
+}
+h1{font-size:1.125rem;margin:0}
+.header-meta{font-size:0.9rem;opacity:0.95}
+
+/* NAV / SEARCH */
+.site-controls{
+  display:flex;
+  gap:0.5rem;
+  align-items:center;
+  margin-top:0.75rem;
+}
+.search-form{
+  flex:1;
+  display:flex;
+  gap:0.5rem;
+}
+.search-form label{position:absolute;left:-9999px}
+.search-input{
+  flex:1;
+  padding:0.6rem 0.75rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.06);
+  color:#fff;
+}
+.search-btn{
+  background:rgba(0,0,0,0.12);
+  color:#fff;
+  border:none;
+  padding:0.6rem 0.85rem;
+  border-radius:8px;
+  cursor:pointer;
+}
+.cart-btn{
+  background:#fff;
+  color:var(--primary-color);
+  padding:0.55rem 0.75rem;
+  border-radius:8px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+}
+
+/* MAIN LAYOUT */
+main[role="main"]{
+  margin-top:1rem;
+}
+
+/* HERO / PROMO */
+.hero{
+  background:linear-gradient(90deg, rgba(32,178,170,0.06), rgba(30,144,255,0.02));
+  border-radius:var(--radius);
+  padding:1rem;
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  box-shadow:0 6px 18px rgba(16,128,120,0.04);
+}
+.hero .text{
+  flex:1;
+}
+.hero h2{margin:0 0 0.5rem 0;font-size:1.1rem;color:var(--primary-color)}
+.hero p{margin:0;color:var(--muted);font-size:0.95rem}
+.hero img{
+  width:110px;
+  height:110px;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(32,178,170,0.12);
+}
+
+/* CATALOG / FILTER BAR */
+.toolbar{
+  margin-top:1rem;
+  display:flex;
+  gap:0.75rem;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.sort{
+  display:flex;
+  gap:0.5rem;
+  align-items:center;
+}
+.select{
+  padding:0.5rem;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.06);
+  background:#fff;
+}
+
+/* PRODUCT GRID (mobile-first single column) */
+.product-list{
+  margin-top:1rem;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--gap);
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+/* product card */
+.product-card{
+  background:var(--card);
+  border-radius:12px;
+  padding:0.85rem;
+  display:flex;
+  gap:0.85rem;
+  align-items:flex-start;
+  box-shadow:0 6px 18px rgba(30,136,125,0.04);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.product-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 34px rgba(16,128,120,0.08);
+}
+.thumb{
+  width:120px;
+  min-width:120px;
+  height:90px;
+  border-radius:10px;
+  overflow:hidden;
+  flex-shrink:0;
+  background:linear-gradient(180deg,#eee,#ddd);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* product content */
+.product-info{flex:1;display:flex;flex-direction:column;gap:0.35rem}
+.product-title{font-weight:700;font-size:1rem;margin:0;color:#0d3b3a}
+.product-desc{font-size:0.92rem;color:var(--muted);margin:0}
+.price-row{display:flex;align-items:center;gap:0.75rem;margin-top:0.45rem}
+.price{font-weight:800;color:var(--primary-color);font-size:1.05rem}
+.old-price{font-size:0.9rem;color:#9a9a9a;text-decoration:line-through}
+.badge{background:linear-gradient(90deg,var(--primary-color),var(--accent));color:#fff;padding:0.25rem 0.5rem;border-radius:999px;font-size:0.78rem}
+
+/* action area */
+.actions{display:flex;gap:0.5rem;margin-top:0.6rem;align-items:center}
+.btn{
+  border:0;padding:0.55rem 0.75rem;border-radius:8px;cursor:pointer;font-weight:600;
+}
+.btn-primary{background:var(--primary-color);color:#fff}
+.btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.08);color:#222}
+
+/* RESPONSIVE GRID: 2 columns tablet, 3 columns desktop with card stacked layout */
+@media(min-width:700px){
+  .product-list{grid-template-columns:repeat(2,1fr)}
+  .product-card{align-items:stretch}
+  .thumb{width:140px;min-width:140px;height:110px}
+}
+@media(min-width:1000px){
+  .product-list{grid-template-columns:repeat(3,1fr)}
+}
+
+/* SIDEBAR (optional on wide screens) */
+.sidebar{
+  display:none;
+}
+@media(min-width:1000px){
+  .layout{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:1rem;
+    align-items:start;
+  }
+  .sidebar{display:block}
+  .product-list{grid-column:1 / span 1}
+  .filters{
+    background:#fff;padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(16,128,120,0.04);
+  }
+}
+
+/* FOOTER */
+footer[role="contentinfo"]{
+  margin-top:1.5rem;
+  padding:1rem;
+  border-radius:10px;
+  background:linear-gradient(90deg, #e6f7f6, #ffffff);
+  color:#234;
+  font-size:0.95rem;
+  text-align:center;
+}
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0;padding:0;margin:-1px}
+</style>
+</head>
+<body>
+<header role="banner" aria-label="網站上方資訊">
+  <div class="wrapper">
+    <div class="brand" aria-hidden="false">
+      <div class="title" role="img" aria-label="綠潮電商標誌">
+        <div class="logo">綠</div>
+        <div>
+          <h1>綠潮商城</h1>
+          <div class="header-meta">專注永續與設計的精選商品</div>
+        </div>
+      </div>
+
+      <div class="header-float" aria-hidden="true"></div>
+    </div>
+
+    <div class="site-controls" role="search" aria-label="商品搜尋">
+      <form class="search-form" action="#" method="get" aria-label="搜尋商品">
+        <label for="q" class="visually-hidden">搜尋關鍵字</label>
+        <input id="q" class="search-input" name="q" type="search" placeholder="搜尋商品、品牌或分類…" aria-label="搜尋商品">
+        <button class="search-btn" type="submit" aria-label="執行搜尋">搜尋</button>
+      </form>
+
+      <div style="display:flex;gap:.5rem;align-items:center;">
+        <button class="cart-btn" aria-label="購物車（0）">購物車 (0)</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main role="main" class="wrapper" aria-labelledby="catalog-title">
+  <section class="hero" aria-hidden="false" aria-label="促銷活動">
+    <div class="text">
+      <h2 id="catalog-title">春季特選｜設計 x 永續</h2>
+      <p>精選手作、綠能與設計好物。限量優惠、快速出貨。</p>
+      <div style="margin-top:0.6rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+        <span class="badge" aria-hidden="true">免運</span>
+        <span class="badge" aria-hidden="true">七日猶豫期</span>
+      </div>
+    </div>
+    <img src="https://picsum.photos/260/260?random=21" alt="促銷精選示意圖">
+  </section>
+
+  <div class="toolbar" aria-hidden="false">
+    <div class="sort" role="group" aria-label="篩選與排序">
+      <label for="sort-select" class="visually-hidden">排序</label>
+      <select id="sort-select" class="select" aria-label="排序選單">
+        <option value="popular">推薦排序</option>
+        <option value="new">最新上架</option>
+        <option value="price-asc">價格：由低到高</option>
+        <option value="price-desc">價格：由高到低</option>
+      </select>
+    </div>
+
+    <div aria-live="polite" aria-atomic="true" style="font-size:.95rem;color:var(--muted)">顯示 1–9 / 120 件商品</div>
+  </div>
+
+  <div class="layout" aria-hidden="false">
+    <section aria-label="商品列表">
+      <ul class="product-list" role="list" aria-label="商品清單">
+        <!-- product 1 -->
+        <li class="product-card" role="listitem" aria-labelledby="p1-title">
+          <div class="thumb" aria-hidden="false">
+            <img src="https://picsum.photos/480/360?random=101" alt="有機茶葉包裝圖">
+          </div>
+          <div class="product-info">
+            <div>
+              <div id="p1-title" class="product-title">有機花草茶禮盒</div>
+              <p class="product-desc">精選無農藥栽種，以手工包裝。適合送禮與日常享用。</p>
+            </div>
+            <div class="price-row" aria-hidden="false">
+              <div class="price">NT$780</div>
+              <div class="old-price">NT$980</div>
+            </div>
+            <div class="actions" role="group" aria-label="商品操作">
+              <button class="btn btn-primary" type="button" aria-label="加入購物車：有機花草茶禮盒">加入購物車</button>
+              <button class="btn btn-outline" type="button" aria-label="檢視詳情：有機花草茶禮盒">檢視詳情</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- product 2 -->
+        <li class="product-card" role="listitem" aria-labelledby="p2-title">
+          <div class="thumb">
+            <img src="https://picsum.photos/480/360?random=102" alt="手作陶瓷杯">
+          </div>
+          <div class="product-info">
+            <div>
+              <div id="p2-title" class="product-title">手作陶瓷咖啡杯</div>
+              <p class="product-desc">窯燒工藝，每一杯皆獨一無二，適合每日使用的質感配件。</p>
+            </div>
+            <div class="price-row">
+              <div class="price">NT$1,250</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">加入購物車</button>
+              <button class="btn btn-outline" type="button">檢視詳情</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- product 3 -->
+        <li class="product-card" role="listitem" aria-labelledby="p3-title">
+          <div class="thumb">
+            <img src="https://picsum.photos/480/360?random=103" alt="環保托特包">
+          </div>
+          <div class="product-info">
+            <div>
+              <div id="p3-title" class="product-title">環保有機棉托特包</div>
+              <p class="product-desc">耐用輕便，印有設計師手繪圖案，日常購物首選。</p>
+            </div>
+            <div class="price-row">
+              <div class="price">NT$420</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">加入購物車</button>
+              <button class="btn btn-outline" type="button">檢視詳情</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- product 4 -->
+        <li class="product-card" role="listitem" aria-labelledby="p4-title">
+          <div class="thumb">
+            <img src="https://picsum.photos/480/360?random=104" alt="手工皮革錢包">
+          </div>
+          <div class="product-info">
+            <div>
+              <div id="p4-title" class="product-title">植鞣手工皮革錢包</div>
+              <p class="product-desc">使用天然植鞣皮革，隨時間越用越有溫度。</p>
+            </div>
+            <div class="price-row">
+              <div class="price">NT$1,880</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">加入購物車</button>
+              <button class="btn btn-outline" type="button">檢視詳情</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- product 5 -->
+        <li class="product-card" role="listitem" aria-labelledby="p5-title">
+          <div class="thumb">
+            <img src="https://picsum.photos/480/360?random=105" alt="天然手工皂">
+          </div>
+          <div class="product-info">
+            <div>
+              <div id="p5-title" class="product-title">天然精油手工皂</div>
+              <p class="product-desc">溫和配方，適合敏感肌膚，採用當季精油製作。</p>
+            </div>
+            <div class="price-row">
+              <div class="price">NT$280</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">加入購物車</button>
+              <button class="btn btn-outline" type="button">檢視詳情</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- product 6 -->
+        <li class="product-card" role="listitem" aria-labelledby="p6-title">
+          <div class="thumb">
+            <img src="https://picsum.photos/480/360?random=106" alt="手工筆記本">
+          </div>
+          <div class="product-info">
+            <div>
+              <div id="p6-title" class="product-title">手帳筆記本（限量）</div>
+              <p class="product-desc">純手工裝訂，內頁使用再生紙，友善環境。</p>
+            </div>
+            <div class="price-row">
+              <div class="price">NT$520</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">加入購物車</button>
+              <button class="btn btn-outline" type="button">檢視詳情</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="sidebar" aria-label="側邊篩選區">
+      <div class="filters" role="region" aria-labelledby="filter-title">
+        <h3 id="filter-title" style="margin-top:0;color:var(--primary-color)">快速篩選</h3>
+        <div style="display:flex;flex-direction:column;gap:0.6rem">
+          <label><input type="checkbox" /> 免運商品</label>
+          <label><input type="checkbox" /> 新上架</label>
+          <label><input type="checkbox" /> 現貨供應</label>
+        </div>
+        <div style="margin-top:0.9rem">
+          <h4 style="margin:0 0 .4rem 0">價格區間</h4>
+          <div style="display:flex;gap:0.5rem">
+            <input class="select" type="text" placeholder="最低" aria-label="最低價格" />
+            <input class="select" type="text" placeholder="最高" aria-label="最高價格" />
+          </div>
+          <button class="btn btn-primary" style="margin-top:0.6rem">套用篩選</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</main>
+
+<footer role="contentinfo" aria-label="網站頁尾">
+  <div class="wrapper">
+    <p>© 2025 綠潮商城｜客服信箱：service@greensea.com ｜ 電話：(02) 1234-5678</p>
+    <p style="font-size:0.85rem;color:var(--muted)">本平台致力於推廣永續商品與在地設計，部分商品為限量手作，出貨時程依商品頁面說明為準。</p>
+  </div>
+</footer>
+</body>
+</html>

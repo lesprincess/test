@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>旅遊部落格</title>
+<style>
+:root {
+  --primary-color: #20b2aa; /* 青綠色 */
+  --primary-dark: #187c72;
+  --bg-color: #f0f8f7;
+  --text-color: #2a2a2a;
+  --muted-color: #666666;
+  --max-width: 960px;
+  --radius: 10px;
+  --gap: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+.wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header[role="banner"] {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 1.5rem 1rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  position: relative;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(32,178,170,0.4);
+}
+
+/* 浮動圓角矩形 */
+header::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 600px;
+  height: 50px;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  z-index: 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+nav[role="navigation"] {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+nav a {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.25rem 0.5rem;
+  transition: background-color 0.3s ease;
+  border-radius: 5px;
+}
+
+nav a:focus,
+nav a:hover {
+  background-color: rgba(255 255 255 / 0.3);
+  outline-offset: 2px;
+}
+
+/* Main Content */
+main[role="main"] {
+  margin-top: 3rem;
+  padding: 0 1rem 3rem;
+}
+
+/* 部落格文章列表 */
+.article-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* 單篇文章卡片 */
+.article {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 15px rgba(32,178,170,0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.article img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.article-content {
+  padding: 1rem 1rem 1.5rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.article-content h2 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 1.4rem;
+}
+
+.article-content p {
+  color: var(--muted-color);
+  flex-grow: 1;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.article-meta {
+  font-size: 0.85rem;
+  color: var(--muted-color);
+}
+
+/* Footer */
+footer[role="contentinfo"] {
+  background-color: var(--primary-color);
+  color: white;
+  text-align: center;
+  padding: 1rem 1rem;
+  font-size: 0.9rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin-top: 3rem;
+}
+
+/* 響應式 */
+@media(min-width: 600px) {
+  .article-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .article {
+    flex: 1 1 calc(50% - var(--gap));
+    max-width: calc(50% - var(--gap));
+  }
+}
+
+@media(min-width: 900px) {
+  .article {
+    flex: 1 1 calc(33.333% - var(--gap));
+    max-width: calc(33.333% - var(--gap));
+  }
+}
+</style>
+</head>
+<body>
+<header role="banner" aria-label="網站標題與導覽">
+  <h1>青綠之旅</h1>
+  <nav role="navigation" aria-label="主選單">
+    <a href="#home" tabindex="0">首頁</a>
+    <a href="#destinations" tabindex="0">目的地</a>
+    <a href="#tips" tabindex="0">旅遊秘訣</a>
+    <a href="#about" tabindex="0">關於我</a>
+    <a href="#contact" tabindex="0">聯絡</a>
+  </nav>
+</header>
+
+<main role="main" class="wrapper" aria-label="旅遊文章列表">
+  <section class="article-list" aria-live="polite" aria-relevant="additions">
+    <article class="article" aria-labelledby="post1-title" aria-describedby="post1-desc">
+      <img src="https://picsum.photos/600/350?random=11" alt="山脈美景" />
+      <div class="article-content">
+        <h2 id="post1-title">探索秘境：青山綠水的絕美山脈</h2>
+        <p id="post1-desc">一次難忘的徒步旅程，走入大自然懷抱，感受青綠色的山脈風光，適合喜愛冒險的你。</p>
+        <div class="article-meta">2025年8月12日 | 作者：小綠</div>
+      </div>
+    </article>
+
+    <article class="article" aria-labelledby="post2-title" aria-describedby="post2-desc">
+      <img src="https://picsum.photos/600/350?random=22" alt="海邊夕陽" />
+      <div class="article-content">
+        <h2 id="post2-title">海岸線的黃昏：捕捉那一刻的餘暉</h2>
+        <p id="post2-desc">分享我在海岸線旅行時，如何用鏡頭捕捉美麗的夕陽時光，讓你感受那份寧靜與溫暖。</p>
+        <div class="article-meta">2025年7月28日 | 作者：小綠</div>
+      </div>
+    </article>
+
+    <article class="article" aria-labelledby="post3-title" aria-describedby="post3-desc">
+      <img src="https://picsum.photos/600/350?random=33" alt="森林小徑" />
+      <div class="article-content">
+        <h2 id="post3-title">森林秘境：走進綠意盎然的步道</h2>
+        <p id="post3-desc">探索森林中寧靜的步道，讓心靈沉澱並享受片刻悠閒，推薦適合全家出遊的綠色旅程。</p>
+        <div class="article-meta">2025年7月15日 | 作者：小綠</div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <p>© 2025 青綠之旅 旅遊部落格｜版權所有</p>
+</footer>
+</body>
+</html>
